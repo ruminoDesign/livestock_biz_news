@@ -7,11 +7,13 @@
 
 <script>
   // ===== 여기 세 줄만 바꾸세요 =====
-  const SUPABASE_URL = 'https://skaxtgmrbpnozblkwfxm.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_zhFOlQwY20_wycr3nJgaCw_EzkIMMf2';
-  const LOGO_URL = 'https://raw.githubusercontent.com/ruminoDesign/imageSource/main/logoEG.png';
+  const SUPABASE_URL = 'https://여기에_프로젝트_URL.supabase.co';
+  const SUPABASE_KEY = '여기에_publishable_또는_anon_키';
+  const LOGO_URL     = 'https://raw.githubusercontent.com/ruminoDesign/imageSource/main/logoEG2.png';
   // ================================
   const DEPARTMENT   = '마케팅';   // 출력 양식의 부서명
+  const BODY_FONT_MAX = 12.5;      // 내용·코멘트·레퍼런스 기본 글자 크기(px)
+  const BODY_FONT_MIN = 7.5;       // 내용이 많을 때 줄어드는 최소 글자 크기(px)
 </script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -120,31 +122,42 @@
   #previewView .toolbar .grow{flex:1}
   .pages{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 16px 48px;overflow-x:auto}
 
-  /* ===== 출력 양식 (A4: 794 x 1123px) ===== */
-  .report{width:794px;min-height:1123px;flex:none;background:#fff;color:#111;
-          padding:72px 82px 46px;display:flex;flex-direction:column;
+  /* ===== 출력 양식 (A4 한 장 고정: 794 x 1122px) ===== */
+  .report{width:794px;height:1122px;overflow:hidden;flex:none;background:#fff;color:#111;
+          padding:56px 82px 34px;display:flex;flex-direction:column;
           font-family:"Noto Sans KR","Malgun Gothic",sans-serif;font-size:12.5px;line-height:1.6;
           box-shadow:0 2px 14px rgba(0,0,0,.18)}
-  .r-title{align-self:flex-start;font-size:29px;font-weight:800;letter-spacing:1px;
-           padding:0 26px 12px 6px;border-bottom:2px solid #222;margin:0}
-  .r-head,.r-body{width:100%;border-collapse:collapse;table-layout:fixed}
-  .r-head{margin-top:46px;border-top:2px solid #111;border-bottom:2px solid #111}
+  .r-title{flex:none;align-self:flex-start;font-size:29px;font-weight:800;letter-spacing:1px;
+           padding:0 26px 10px 6px;border-bottom:2px solid #222;margin:0}
+
+  /* 첫 번째 박스 (일자·구분·부서명·제목) */
+  .r-head{flex:none;width:100%;border-collapse:collapse;table-layout:fixed;
+          margin-top:18px;border-top:2px solid #111;border-bottom:2px solid #111}
   .r-head th{background:#2f3a47;color:#fff;font-weight:700;padding:5px 22px;
              text-align:justify;text-align-last:justify;border-bottom:1px solid #fff}
   .r-head td{text-align:center;padding:5px 8px;border-bottom:1px solid #111}
   .r-head tr:last-child th{border-bottom:none}
   .r-head tr:last-child td{border-bottom:none}
   .r-head td.r-subject{font-weight:700;padding:12px 10px;font-size:13px}
-  .r-body{margin-top:12px;border-top:2px solid #111;border-bottom:2px solid #111}
-  .r-body th{width:98px;font-weight:700;border-right:1px solid #111;text-align:justify;text-align-last:justify;
-             padding:0 30px;vertical-align:middle}
-  .r-body td{padding:18px 6px 18px 4px;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
-  .r-body tr + tr th,.r-body tr + tr td{border-top:1px solid #111}
-  .r-body tr.r-comment th,.r-body tr.r-comment td{background:#f1f1f1}
-  .r-body tr.r-ref th,.r-body tr.r-ref td{background:#e8f4fc;text-align-last:auto}
-  .r-body tr.r-ref th{text-align:center;text-align-last:center;padding:0 8px}
-  .r-body b{font-weight:700}
-  .r-logo{margin-top:auto;padding-top:40px;text-align:center}
+
+  /* 두 번째 박스 (내용·코멘트·레퍼런스): 남은 높이를 모두 차지하는 고정 높이 */
+  .r-body{--fs:12.5px;flex:1 1 0;min-height:0;overflow:hidden;margin-top:12px;
+          display:flex;flex-direction:column;border-top:2px solid #111;border-bottom:2px solid #111}
+  .r-row{display:flex;flex:none}
+  .r-row + .r-row{border-top:1px solid #111}
+  .r-row.r-content{flex:1 0 auto}
+  .r-row.r-comment{background:#f1f1f1}
+  .r-row.r-ref{background:#e8f4fc}
+  .r-row .rh{flex:none;width:98px;padding:0 30px;border-right:1px solid #111;font-weight:700;font-size:12.5px;
+             display:flex;align-items:center}
+  .r-row .rh span{flex:1;text-align:justify;text-align-last:justify}
+  .r-row.r-ref .rh{padding:0 8px}
+  .r-row.r-ref .rh span{text-align:center;text-align-last:center}
+  .r-row .rd{flex:1;min-width:0;font-size:var(--fs);padding:1.2em 6px 1.2em 4px;
+             white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+  .r-row .rd b{font-weight:700}
+
+  .r-logo{flex:none;padding-top:20px;text-align:center;height:78px}
   .r-logo img{height:58px}
 
   @media print{
@@ -153,7 +166,7 @@
     body > section:not(#previewView), dialog{display:none !important}
     #previewView .toolbar{display:none !important}
     .pages{padding:0;gap:0;display:block}
-    .report{box-shadow:none;min-height:296mm;break-after:page}
+    .report{box-shadow:none;break-after:page}
     .report:last-child{break-after:auto}
   }
 </style>
@@ -582,15 +595,40 @@ function buildReport(r) {
       <tr><th>부서명</th><td>${esc(DEPARTMENT)}</td><th>직급/성명</th><td>${esc(who)}</td></tr>
       <tr><th>제목</th><td class="r-subject" colspan="3">${esc(r.title)}</td></tr>
     </table>
-    <table class="r-body">
-      <tr><th>내용</th><td>${rich(r.content)}</td></tr>
-      <tr class="r-comment"><th>코멘트</th><td>${rich(r.comment)}</td></tr>
-      <tr class="r-ref"><th>레퍼런스</th><td>${esc(r.reference)}</td></tr>
-    </table>
+    <div class="r-body">
+      <div class="r-row r-content"><div class="rh"><span>내용</span></div><div class="rd">${rich(r.content)}</div></div>
+      <div class="r-row r-comment"><div class="rh"><span>코멘트</span></div><div class="rd">${rich(r.comment)}</div></div>
+      <div class="r-row r-ref"><div class="rh"><span>레퍼런스</span></div><div class="rd">${esc(r.reference)}</div></div>
+    </div>
     <div class="r-logo">${logo}</div>`;
   const img = el.querySelector('img');
   if (img) img.addEventListener('error', () => img.remove());
   return el;
+}
+
+/* 두 번째 박스에 내용이 다 들어갈 때까지 글자 크기를 줄임. 잘리는 경우 false */
+function fitReport(el) {
+  const box = el.querySelector('.r-body');
+  const overflows = () => box.scrollHeight > box.clientHeight + 1;
+  let fs = BODY_FONT_MAX;
+  box.style.setProperty('--fs', fs + 'px');
+  while (overflows() && fs > BODY_FONT_MIN) {
+    fs = Math.max(BODY_FONT_MIN, fs - 0.25);
+    box.style.setProperty('--fs', fs + 'px');
+  }
+  return !overflows();
+}
+
+const nextFrame = () => new Promise(res => requestAnimationFrame(() => res()));
+
+async function fitAllReports() {
+  await nextFrame();
+  try { await document.fonts.ready; } catch (_) {}
+  await waitImages($('pages'));
+  const reports = [...$('pages').children];
+  const cut = reports.filter(el => !fitReport(el)).length;
+  $('previewInfo').textContent = `${reports.length}건 · A4 ${reports.length}장` +
+    (cut ? ` · ⚠ ${cut}건은 내용이 너무 길어 끝부분이 잘립니다` : '');
 }
 
 async function openPreview(ids) {
@@ -606,13 +644,14 @@ async function openPreview(ids) {
   $('appView').hidden = true;
   $('previewView').hidden = false;
   window.scrollTo(0, 0);
+  await fitAllReports();
 }
 
 $('backBtn').onclick = () => {
   $('previewView').hidden = true;
   $('appView').hidden = false;
 };
-$('printBtn').onclick = () => window.print();
+$('printBtn').onclick = async () => { await fitAllReports(); window.print(); };
 
 /* ---------- PDF 만들기 ---------- */
 function pdfFileName() {
@@ -635,52 +674,33 @@ async function waitImages(root) {
 $('pdfBtn').onclick = async () => {
   const btn = $('pdfBtn');
   const info = $('previewInfo');
-  const before = info.textContent;
   btn.disabled = true;
   try {
-    await document.fonts.ready;
-    await waitImages($('pages'));
+    await fitAllReports();            // 글꼴이 늦게 로드된 경우를 대비해 다시 맞춤
+    const before = info.textContent;
     window.scrollTo(0, 0);
 
     const { jsPDF } = window.jspdf;
     const pdf = new jsPDF({ unit: 'mm', format: 'a4', orientation: 'portrait' });
-    const W = 210, H = 297;
+    const W = 210;
     const reports = [...$('pages').children];
-    let first = true;
-    const addPage = () => { if (!first) pdf.addPage(); first = false; };
 
     for (let i = 0; i < reports.length; i++) {
       info.textContent = `PDF 만드는 중… (${i + 1}/${reports.length})`;
       const canvas = await html2canvas(reports[i], { scale: 2, useCORS: true, backgroundColor: '#ffffff' });
-      const pageH = Math.floor(canvas.width * H / W);
-
-      if (canvas.height <= pageH * 1.02) {
-        // 한 장에 들어가는 경우
-        addPage();
-        const h = Math.min(H, canvas.height * W / canvas.width);
-        pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, h);
-      } else {
-        // 내용이 길어 여러 장으로 나뉘는 경우
-        for (let y = 0; y < canvas.height; y += pageH) {
-          const sliceH = Math.min(pageH, canvas.height - y);
-          const c = document.createElement('canvas');
-          c.width = canvas.width; c.height = sliceH;
-          const ctx = c.getContext('2d');
-          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
-          ctx.drawImage(canvas, 0, y, canvas.width, sliceH, 0, 0, canvas.width, sliceH);
-          addPage();
-          pdf.addImage(c.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, sliceH * W / canvas.width);
-        }
-      }
+      if (i > 0) pdf.addPage();
+      // 양식이 A4 한 장 크기로 고정되어 있으므로 항상 한 장에 그림
+      pdf.addImage(canvas.toDataURL('image/jpeg', 0.92), 'JPEG', 0, 0, W, canvas.height * W / canvas.width);
     }
     pdf.save(pdfFileName());
+    info.textContent = before;
   } catch (e) {
     const hint = e.name === 'SecurityError'
       ? '\n\n로고 이미지 주소를 확인하세요. 깃헙의 "Raw" 주소(raw.githubusercontent.com)를 써야 합니다.' : '';
     alert('PDF 생성 실패: ' + e.message + hint);
+    fitAllReports();
   } finally {
     btn.disabled = false;
-    info.textContent = before;
   }
 };
 
