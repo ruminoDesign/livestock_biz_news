@@ -7,9 +7,9 @@
 
 <script>
   // ===== 여기 세 줄만 바꾸세요 =====
-  const SUPABASE_URL = 'https://skaxtgmrbpnozblkwfxm.supabase.co';
-  const SUPABASE_KEY = 'sb_publishable_zhFOlQwY20_wycr3nJgaCw_EzkIMMf2';
-  const LOGO_URL     = 'https://raw.githubusercontent.com/ruminoDesign/imageSource/main/logoEG.png';
+  const SUPABASE_URL = 'https://여기에_프로젝트_URL.supabase.co';
+  const SUPABASE_KEY = '여기에_publishable_또는_anon_키';
+  const LOGO_URL     = 'https://raw.githubusercontent.com/ruminoDesign/imageSource/main/logoEG2.png';
   // ================================
   const DEPARTMENT   = '마케팅';   // 출력 양식의 부서명
   const BODY_FONT_MAX = 12.5;      // 내용·코멘트·레퍼런스 기본 글자 크기(px)
@@ -145,7 +145,6 @@
           display:flex;flex-direction:column;border-top:2px solid #111;border-bottom:2px solid #111}
   .r-row{display:flex;flex:none}
   .r-row + .r-row{border-top:1px solid #111}
-  .r-row.r-content{flex:1 0 auto}
   .r-row.r-comment{background:#f1f1f1}
   .r-row.r-ref{background:#e8f4fc}
   .r-row .rh{flex:none;width:98px;padding:0 30px;border-right:1px solid #111;font-weight:700;font-size:12.5px;
@@ -609,6 +608,8 @@ function buildReport(r) {
 /* 두 번째 박스에 내용이 다 들어갈 때까지 글자 크기를 줄임. 잘리는 경우 false */
 function fitReport(el) {
   const box = el.querySelector('.r-body');
+  const rows = [...box.querySelectorAll('.r-row')];
+  rows.forEach(r => r.style.flexGrow = 0);   // 먼저 각 칸을 내용 높이 그대로 둠
   const overflows = () => box.scrollHeight > box.clientHeight + 1;
   let fs = BODY_FONT_MAX;
   box.style.setProperty('--fs', fs + 'px');
@@ -616,7 +617,11 @@ function fitReport(el) {
     fs = Math.max(BODY_FONT_MIN, fs - 0.25);
     box.style.setProperty('--fs', fs + 'px');
   }
-  return !overflows();
+  const ok = !overflows();
+  // 남는 공간을 각 칸의 내용 높이 비율대로 나눔
+  const heights = rows.map(r => r.offsetHeight);
+  rows.forEach((r, i) => r.style.flexGrow = heights[i]);
+  return ok;
 }
 
 const nextFrame = () => new Promise(res => requestAnimationFrame(() => res()));
